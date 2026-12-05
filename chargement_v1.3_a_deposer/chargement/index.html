@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Andromède — chargement</title>
+<link rel="stylesheet" href="style.css">
+<!-- Réglages : config.js, et la copie de secours si config.js est cassé -->
+<script src="config_secours.js"></script>
+<script src="config.js"></script>
+<script src="chargement.js"></script>
+</head>
+<body>
+  <div id="fond"></div>
+  <div id="voile"></div>
+  <div id="voile-bas"></div>
+  <div id="voile-haut"></div>
+
+  <div id="entete">
+    <img id="logo" alt="">
+    <div id="entete-textes">
+      <div id="nom">ANDROMÈDE</div>
+      <div id="soustitre"></div>
+    </div>
+  </div>
+  <div id="version"></div>
+  <div id="discord"></div>
+
+  <div id="diapo">
+    <div id="diapo-contenu">
+      <div id="etiquette"></div>
+      <h1 id="titre"></h1>
+      <div class="barre"></div>
+      <div id="texte"></div>
+    </div>
+    <div id="reperes"></div>
+  </div>
+
+  <div id="chargement">
+    <div id="infos-serveur"></div>
+    <div id="cadre">
+      <div id="ligne-etat">
+        <span id="etat">CONNEXION EN COURS</span><span id="fichier"></span>
+        <span id="pourcent">0 %</span>
+      </div>
+      <div id="jauge"><div id="jauge-rempli"></div></div>
+    </div>
+    <div id="ligne-astuce">
+      <span id="astuce-libelle">ASTUCE</span><span id="astuce"></span>
+    </div>
+  </div>
+</body>
+</html>

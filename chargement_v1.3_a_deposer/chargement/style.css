@@ -1,0 +1,162 @@
+/* Écran de chargement Andromède — charte : Nova Navy, magenta = action, cyan = information.
+   Écrit pour les deux navigateurs de GMod (Awesomium, ancien WebKit, et Chromium) :
+   préfixes -webkit-, pas de variables CSS, pas de grid, pas de clip-path.
+   Toutes les tailles sont en rem : 1 rem = S(16), calculé par chargement.js selon la résolution. */
+
+@font-face { font-family: "Orbitron"; font-weight: 700; src: url("polices/orbitron-latin-700-normal.woff") format("woff"); }
+@font-face { font-family: "Orbitron"; font-weight: 900; src: url("polices/orbitron-latin-900-normal.woff") format("woff"); }
+@font-face { font-family: "Rajdhani"; font-weight: 400; src: url("polices/rajdhani-latin-400-normal.woff") format("woff"); }
+@font-face { font-family: "Rajdhani"; font-weight: 500; src: url("polices/rajdhani-latin-500-normal.woff") format("woff"); }
+@font-face { font-family: "Rajdhani"; font-weight: 600; src: url("polices/rajdhani-latin-600-normal.woff") format("woff"); }
+@font-face { font-family: "Rajdhani"; font-weight: 700; src: url("polices/rajdhani-latin-700-normal.woff") format("woff"); }
+
+html { font-size: 16px; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+  background: #0B0232; color: #F2F0F5;
+  font-family: "Rajdhani", sans-serif; font-weight: 500;
+  -webkit-user-select: none; user-select: none; cursor: default;
+}
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+/* ---------- Fond : images des diapos en fondu ---------- */
+#fond { position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background: #0B0232 url("img/fond.jpg") center center / cover no-repeat;
+  -webkit-background-size: cover; background-size: cover;
+  background-image: url("img/fond.jpg"), -webkit-radial-gradient(70% 35%, circle, #1d0d5c 0%, #0B0232 65%);
+  background-image: url("img/fond.jpg"), radial-gradient(circle at 70% 35%, #1d0d5c 0%, #0B0232 65%);
+}
+.image {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  background-size: cover; background-position: center center; background-repeat: no-repeat;
+  opacity: 0;
+  -webkit-transform: scale(1.06); transform: scale(1.06);
+  -webkit-transition: opacity 400ms ease-out, -webkit-transform 9000ms ease-out;
+  transition: opacity 400ms ease-out, transform 9000ms ease-out;
+}
+.image.visible { opacity: 1; -webkit-transform: scale(1); transform: scale(1); }
+
+/* Voile sombre pour que le texte reste lisible sur n'importe quelle image */
+/* V1.3 : les captures gardent leurs vraies couleurs ; un fondu sombre à gauche (sous le texte)
+   et en bas (sous la barre) suffit à la lecture. Le reste de l'image n'est pas teinté. */
+#voile { position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background-image: -webkit-linear-gradient(left, rgba(6,3,20,0.88) 0%, rgba(6,3,20,0.62) 28%, rgba(6,3,20,0.18) 50%, rgba(6,3,20,0) 62%);
+  background-image: linear-gradient(to right, rgba(6,3,20,0.88) 0%, rgba(6,3,20,0.62) 28%, rgba(6,3,20,0.18) 50%, rgba(6,3,20,0) 62%);
+}
+#voile-bas { position: absolute; left: 0; right: 0; bottom: 0; height: 20rem;
+  background-image: -webkit-linear-gradient(top, rgba(6,3,20,0) 0%, rgba(6,3,20,0.6) 45%, rgba(6,3,20,0.9) 100%);
+  background-image: linear-gradient(to bottom, rgba(6,3,20,0) 0%, rgba(6,3,20,0.6) 45%, rgba(6,3,20,0.9) 100%);
+}
+#voile-haut { position: absolute; left: 0; right: 0; top: 0; height: 13rem;
+  background-image: -webkit-linear-gradient(top, rgba(6,3,20,0.7) 0%, rgba(6,3,20,0) 100%);
+  background-image: linear-gradient(to bottom, rgba(6,3,20,0.7) 0%, rgba(6,3,20,0) 100%);
+}
+
+/* ---------- En-tête : logo + nom ---------- */
+#entete { position: absolute; left: 6rem; top: 4.5rem; height: 4.5rem; white-space: nowrap; }
+#logo { height: 4.5rem; width: auto; vertical-align: middle; margin-right: 1.25rem; }
+#entete-textes { display: inline-block; vertical-align: middle; }
+#nom {
+  font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 2rem;
+  letter-spacing: 3px; text-transform: uppercase; line-height: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+#soustitre {
+  margin-top: 0.45rem; font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.75rem;
+  letter-spacing: 3px; text-transform: uppercase; color: rgba(242,240,245,0.6);
+}
+
+/* ---------- Diapo : texte ---------- */
+#diapo { position: absolute; left: 6rem; top: 50%; width: 46rem; margin-top: -11rem; }
+#diapo-contenu {
+  opacity: 0;
+  -webkit-transform: translateY(30px); transform: translateY(30px);
+  -webkit-transition: opacity 400ms ease-out, -webkit-transform 400ms ease-out;
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+#diapo-contenu.visible { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+#etiquette {
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.8rem;
+  letter-spacing: 3px; text-transform: uppercase; color: #49A2BD;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+}
+#titre {
+  margin: 0.9rem 0 0 0; font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 3.1rem;
+  letter-spacing: 3px; text-transform: uppercase; line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+.barre { width: 2.875rem; height: 0.25rem; background: #C51569; margin: 1.4rem 0 1.4rem 0; }
+#texte {
+  font-size: 1.55rem; line-height: 1.45; color: rgba(242,240,245,0.85); max-width: 42rem;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+}
+
+/* Repères des diapos : barres fines, l'active en magenta */
+#reperes { margin-top: 2.5rem; height: 0.25rem; white-space: nowrap; }
+.repere {
+  display: inline-block; vertical-align: top; width: 2.5rem; height: 0.25rem; margin-right: 0.5rem;
+  background: rgba(242,240,245,0.22);
+  -webkit-transition: width 300ms ease-out, background-color 300ms ease-out;
+  transition: width 300ms ease-out, background-color 300ms ease-out;
+}
+.repere.actif { width: 4.5rem; background: #C51569; }
+
+/* ---------- Bloc de chargement (bas) ---------- */
+#chargement { position: absolute; left: 6rem; right: 6rem; bottom: 4.5rem; }
+#infos-serveur {
+  position: absolute; right: 0; top: -2.4rem; text-align: right; white-space: nowrap;
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.75rem;
+  letter-spacing: 2px; text-transform: uppercase; color: rgba(242,240,245,0.55);
+}
+#infos-serveur span { margin-left: 2rem; }
+#infos-serveur, #version, #astuce, #astuce-libelle, #discord, #soustitre { text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+#infos-serveur b { color: #49A2BD; font-weight: 700; }
+#cadre { padding: 0; }
+#ligne-etat { height: 1.9rem; position: relative; white-space: nowrap; }
+#etat {
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 2px; text-transform: uppercase; color: #49A2BD; line-height: 1.9rem;
+}
+#fichier {
+  margin-left: 1rem; font-size: 1.05rem; color: rgba(242,240,245,0.55); line-height: 1.9rem;
+  display: inline-block; max-width: 60%; overflow: hidden; text-overflow: ellipsis; vertical-align: top;
+}
+#pourcent {
+  position: absolute; right: 0; top: 0; line-height: 1.9rem;
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 2px;
+  color: rgba(242,240,245,0.85);
+}
+#jauge { margin-top: 0.5rem; height: 2px; background: rgba(242,240,245,0.14); position: relative; overflow: hidden; }
+#jauge-rempli {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+  background: #49A2BD;
+  -webkit-transition: width 400ms ease-out; transition: width 400ms ease-out;
+}
+
+#ligne-astuce { margin-top: 0.75rem; height: 1.6rem; white-space: nowrap; position: relative; }
+#astuce-libelle {
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(242,240,245,0.45); line-height: 1.6rem; margin-right: 1rem;
+}
+#astuce {
+  font-size: 1.1rem; color: rgba(242,240,245,0.8); line-height: 1.6rem;
+  -webkit-transition: opacity 300ms ease-out; transition: opacity 300ms ease-out;
+}
+#astuce.cache { opacity: 0; }
+/* V1.3 : en haut à droite, sous la version. En bas à droite, la fenêtre de téléchargement
+   de GMod le cachait. */
+#discord {
+  position: absolute; right: 6rem; top: 6.4rem; text-align: right; white-space: nowrap;
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 3px;
+  color: rgba(242,240,245,0.55); text-transform: uppercase; text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+}
+#discord b {
+  display: block; margin-top: 0.35rem; font-family: "Rajdhani", sans-serif; font-weight: 600;
+  font-size: 1.45rem; letter-spacing: 0.5px; text-transform: none; color: #F2F0F5;
+}
+
+#version {
+  position: absolute; right: 6rem; top: 4.5rem;
+  font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.65rem;
+  letter-spacing: 3px; color: rgba(242,240,245,0.35);
+}
